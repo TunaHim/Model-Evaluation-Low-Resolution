@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster · Multi-model evaluation of DestinE storm-resolving models</title>
+<link rel="stylesheet" href="poster.css">
+<style>:root { --a1: #2a78d6; --a1dark: #1c5cab; --a1light: #8fbcf2; --a2: #eb6834; --tint: #eaf2fc; }
+.o { --c: #1baf7a; } .s { --c: #4a3aa7; } .e { --c: #eb6834; }
+.g2 { display:grid; grid-template-columns: 1.25fr 1fr; gap: 3mm; align-items:center; }</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kind">Climate model evaluation · Destination Earth Climate DT</p>
+    <h1>Three Storm-Resolving Coupled Models Against Observations, 1990–2014
+      <span>IFS-FESOM, IFS-NEMO and ICON: temperature, clouds, ocean, sea ice and the surface energy budget</span></h1>
+    <p class="byline"><b>Himansu Kesari Pradhan</b> · research software portfolio, 2025–2026 · tunahim.github.io/Model-Evaluation-Low-Resolution</p>
+  </div>
+  <div class="qr"><img src="figures/qr.svg" alt="QR code to the project website"><small>Website, notebooks<br>and code</small></div>
+</header>
+
+<div class="message">All three models warm faster than ERA5 (<b>0.19–0.25 vs 0.17 °C per decade</b>), most of all in the Arctic. They place clouds
+well (pattern correlation <b>0.71–0.78</b> with satellites) but differ in how the surface splits its energy between evaporation and heating.</div>
+
+<main>
+<div class="col">
+  <section>
+    <h2>Question</h2>
+    <p class="question">Do three coupled models from the same storm-resolving programme reproduce the observed climate consistently across
+      independent parts of the system: atmosphere, clouds, ocean, sea ice and the surface energy budget?</p>
+  </section>
+  <section>
+    <h2>Data</h2>
+    <table class="t">
+      <tr><th>Models</th><td>IFS-FESOM, IFS-NEMO, ICON: DestinE Climate DT historical runs, Low-Resolution Archive (about 1°, monthly)</td></tr>
+      <tr><th>Period</th><td>1990–2014, 300 months</td></tr>
+      <tr><th>References</th><td>ERA5 (2 m temperature), ESA-CCI (cloud fraction), EN4.2.2 (ocean temperature)</td></tr>
+      <tr><th>Computing</th><td>DKRZ Levante, xarray + Dask, xesmf regridding</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>Five diagnostics, one pattern</h2>
+    <div class="steps" style="--n:5">
+      <div class="step"><b>t2m</b>series, trend maps, variability vs ERA5</div>
+      <div class="step"><b>Clouds</b>bias maps, Taylor statistics vs ESA-CCI</div>
+      <div class="step"><b>Ocean</b>depth–time anomalies vs EN4</div>
+      <div class="step"><b>Sea ice</b>March and September climatology</div>
+      <div class="step"><b>Energy</b>process-space closure</div>
+    </div>
+    <p class="small" style="margin-top:2mm">Every notebook: load and consolidate monthly files → put model and reference on one grid → climatology, trends or
+      variability → compare and plot. Derived fields are saved, so figures redraw without re-reading the archive.</p>
+  </section>
+  <section>
+    <h2>Key numbers</h2>
+    <div class="callouts">
+      <div class="co"><b>0.17</b><strong>ERA5 trend, °C/decade</strong><span>models 0.20 (FESOM), 0.19 (NEMO), 0.25 (ICON)</span></div>
+      <div class="co"><b>0.71–0.78</b><strong>cloud pattern correlation</strong><span>with ESA-CCI; ICON highest, IFS-FESOM lowest</span></div>
+      <div class="co"><b>−0.7 °C</b><strong>ICON global mean</strong><span>colder than ERA5 throughout; IFS models within about 0.2 °C</span></div>
+    </div>
+  </section>
+  <section class="o">
+    <h2><small>Ocean</small>Upper-ocean heat content</h2>
+    <img class="fig" src="figures/thetao.png" alt="Domain-mean ocean temperature anomalies, upper 1000 m, EN4 and three models">
+    <p class="cap">Domain-mean potential temperature anomaly, upper 1000 m, relative to January 1990: EN4, IFS-FESOM, IFS-NEMO, ICON.</p>
+    <div class="find">EN4 warms between about 100 and 600 m. ICON warms near 100–300 m; both IFS models instead cool in the upper 300 m and warm only weakly below.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2><small>Atmosphere · 2 m temperature</small>Warming rate and where it happens</h2>
+    <img class="fig" src="figures/t2m_series.png" alt="Annual global-mean 2 m temperature 1990-2014 with linear trends for three models and ERA5">
+    <p class="cap">Annual global-mean 2 m temperature with linear trends (°C per decade in the legend).</p>
+    <img class="fig" src="figures/t2m_zonal_trend.png" alt="Zonal-mean trend difference ERA5 minus model" style="width:84%;margin:1.5mm auto">
+    <p class="cap">Zonal-mean trend, ERA5 minus model. Negative: the model warms more than ERA5.</p>
+    <div class="find">Trends agree with ERA5 within ±0.3 °C per decade outside the poles. North of 70° N the models warm faster: by up to
+      <b>0.7 (FESOM)</b>, 0.4 (NEMO) and <b>1.7 °C per decade (ICON)</b>.</div>
+  </section>
+  <section class="o">
+    <h2><small>Sea ice</small>Arctic in March and September</h2>
+    <img class="fig" src="figures/seaice.png" alt="Arctic sea-ice concentration in March and September for three models" style="width:58%;margin:1.5mm auto">
+    <div class="find">Winter extent is similar; in September ICON keeps much less and thinner ice than the IFS models, consistent with its strong Arctic warming.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section class="s">
+    <h2><small>Clouds</small>Cloud cover against satellites</h2>
+    <img class="fig" src="figures/tcc_bias.png" alt="Total cloud cover minus ESA-CCI for three models">
+    <p class="cap">Mean total cloud fraction minus ESA-CCI, 1990–2014: IFS-FESOM, IFS-NEMO, ICON.</p>
+    <div class="g2">
+      <img class="fig" src="figures/taylor.png" alt="Taylor diagram of model cloud cover against ESA-CCI">
+      <div class="find" style="margin:0">Spatial correlation <b>0.71 / 0.76 / 0.78</b>, centred RMS error 0.14 / 0.12 / 0.12. All models have too much cloud over the polar regions, where satellite retrievals are least certain; ICON also has excess cloud over the tropical Indian and central Pacific oceans.</div>
+    </div>
+  </section>
+  <section class="e">
+    <h2><small>Surface energy</small>Same radiation, different response</h2>
+    <img class="fig" src="figures/slc.png" alt="Latent heat fraction against surface net radiation over the global ocean, coloured by cloud cover" style="width:88%;margin:1.5mm auto">
+    <p class="cap">Global-ocean monthly means: share of surface turbulent flux going into evaporation against net radiation, coloured by cloud cover.</p>
+    <div class="find">With more net radiation, IFS-FESOM puts a <b>smaller</b> share into evaporation, IFS-NEMO about the same, ICON a <b>larger</b>
+      share: the models close their energy budget differently.</div>
+  </section>
+  <section class="take">
+    <h2>Take-home</h2>
+    <ol>
+      <li>Large-scale climate is <b>consistent</b> across models; the differences sit in the <b>Arctic</b>, in <b>clouds</b> and in surface coupling.</li>
+      <li>Checking <b>several independent components</b> exposes model behaviour that one variable alone would hide.</li>
+    </ol>
+  </section>
+  <section style="--c:#7a8396">
+    <h2 style="font-size:16pt">Limitations</h2>
+    <p class="small">One historical run per model and only 25 years, so trends include internal variability. About 1° archive output, not
+      native resolution. Ocean anomalies are relative to a single month (January 1990).</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Data: Destination Earth Climate DT (ECMWF, DKRZ) · ERA5: Hersbach et al. (2020), C3S · ESA Cloud_cci · EN4.2.2: Good et al. (2013), Met Office Hadley Centre</span>
+  <span>Figures from the executed notebooks in the repository</span>
+</footer>
+</body>
+</html>

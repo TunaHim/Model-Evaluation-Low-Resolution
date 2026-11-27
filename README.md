@@ -1,8 +1,16 @@
 # model-evaluation
 
-Multi-model evaluation of  from the Low-Resolution Archive (LRA): three coupled storm-resolving models — **IFS-FESOM**, **IFS-NEMO**, and **ICON** — are compared against observational references (ERA5, ESA-CCI, EN4) over the historical period **1990–2014**.
+Multi-model evaluation of climate simulations from the Low-Resolution Archive (LRA): three coupled storm-resolving models — **IFS-FESOM**, **IFS-NEMO**, and **ICON** — are compared against observational references (ERA5, ESA-CCI, EN4) over the historical period **1990–2014**.
 
 Developed on the DKRZ **Levante** HPC system.
+
+## Poster
+
+The whole project on one page: what was done, the key results and their limitations.
+
+[![Project poster](posters/poster_preview.png)](posters/poster.pdf)
+
+[Open the poster (PDF)](posters/poster.pdf) · [Poster tab on the website](https://tunahim.github.io/Model-Evaluation-Low-Resolution/posters/)
 
 ## How it is built
 
